@@ -141,7 +141,8 @@ pub fn show(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
 
     let pinned_tools: Vec<&'static ToolGroup> = app.pinned_tools.iter().filter_map(|id| catalog::group(id)).collect();
     let recommended: Vec<&'static ToolGroup> = RECOMMENDED.iter().filter(|id| !app.is_tool_pinned(id)).filter_map(|id| catalog::group(id)).collect();
-    let community_card = !app.community_card_closed;
+    // DoeringCraft: no community card (ArtCraft marks removed, docs/brand/LICENSE-brand.txt).
+    let community_card = false;
     let asked = RefCell::new(Vec::new());
 
     // PLAN: assumed fields `recent_view: RecentView` and `recent_sort: RecentSort` on PdfCraftApp (pdf-hub-w1).

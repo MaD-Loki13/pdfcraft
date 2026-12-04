@@ -4,7 +4,7 @@ use craft::behavior::IconId;
 use craft::keymap::CommandRef;
 use craft::menu::ThemeChoice;
 use craft::theme::ModeChoice;
-use craft::ui::buttons::{Button, IconButton};
+use craft::ui::buttons::IconButton;
 use craft::ui::contract::{Bind, Outcome as _, Props as _, Show as _, ShowContainer as _};
 use craft::ui::menu::{Menu, MenuItem};
 use craft::ui::popover::DropVeil;
@@ -97,16 +97,20 @@ fn title_bar(app: &mut PdfCraftApp, ui: &mut egui::Ui) {
     };
     // The button names the choice it shows; a click steps to the next one.
     let theme_label = format!("{}: {theme_label}", tl!("Display theme"));
+    // DoeringCraft: embedded in the Dashboard (`?host=parent`), the page sets the theme; no switch of its own.
+    let hosted = app.host_save.is_some();
     let out = TitleBar::new()
         .trailing(|ui, _| {
-            Button::command("help.discord").label("Discord").icon(IconId::new("messages-square")).tooltip(tl!("Join the ArtCraft Discord")).show(ui);
+            // DoeringCraft: no Discord button (ArtCraft marks removed, docs/brand/LICENSE-brand.txt).
             IconButton::command(IconId::new("circle-help"), "help.shortcuts").show(ui);
-            let theme_button = IconButton::command(IconId::new(theme_icon), ThemeChoice::NextMode.command()).label(theme_label.clone()).show(ui);
-            let opener = theme_button.response().clone();
-            Menu::context(tl!("Appearance"), &opener).show(ui, |ui, _| {
-                let appearance = CommandRef::with_params("app.preferences", serde_json::json!({ "tab": "appearance" }));
-                MenuItem::command(appearance).label(tl!("Appearance settings…")).show(ui);
-            });
+            if !hosted {
+                let theme_button = IconButton::command(IconId::new(theme_icon), ThemeChoice::NextMode.command()).label(theme_label.clone()).show(ui);
+                let opener = theme_button.response().clone();
+                Menu::context(tl!("Appearance"), &opener).show(ui, |ui, _| {
+                    let appearance = CommandRef::with_params("app.preferences", serde_json::json!({ "tab": "appearance" }));
+                    MenuItem::command(appearance).label(tl!("Appearance settings…")).show(ui);
+                });
+            }
             IconButton::command(IconId::new("settings"), "app.preferences").show(ui);
         })
         .show(ui, |ui, _| {

@@ -72,6 +72,11 @@ impl PdfCraftApp {
         self.theme_preference = preference;
     }
 
+    /// DoeringCraft: the embedding page pins the theme to its own (`?theme=hell|dunkel`).
+    pub fn set_host_theme(&mut self, dark: bool) {
+        self.set_theme_preference(if dark { ModeChoice::Dark } else { ModeChoice::Light });
+    }
+
     /// Sets Preferences ▸ Animation effects; the next frame's [`Self::root_env`] carries it and
     /// the next [`Self::save_settings`] keeps it.
     pub fn set_motion(&mut self, motion: craft::theme::MotionChoice) {

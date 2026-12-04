@@ -421,6 +421,7 @@ impl PdfCraftApp {
             screen_mode_before_full_screen: Default::default(),
             host_save: None,
             host_dirty: None,
+            host_save_request: None,
             os_events: None,
             close_guard: None,
             close_guard_dialog: None,
@@ -834,6 +835,10 @@ impl PdfCraftApp {
             if let Some(report) = self.host_dirty.as_mut() {
                 report(dirty);
             }
+        }
+        // DoeringCraft: the embedding page's own Save button saves the active document.
+        if self.host_save_request.as_ref().is_some_and(|flag| flag.swap(false, std::sync::atomic::Ordering::Relaxed)) {
+            self.execute(ctx, "file.save");
         }
         // The browser asks before a reload or a tab close loses that work.
         #[cfg(target_arch = "wasm32")]

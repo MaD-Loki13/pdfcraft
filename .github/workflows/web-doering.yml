@@ -1,0 +1,57 @@
+# DoeringCraft: nur das Web-Paket (WebAssembly) bauen, für das Doering Dashboard.
+# Ausgabe: Artefakt "pdfcraft-web" mit dist/release/pdfcraft-web-<version>.zip (wie packaging/web/package.sh).
+# Aufbau wie der Web-Job im gemeinsamen Release-Workflow des Originals (storytold/craft-common-actions),
+# ohne Signieren und ohne Veröffentlichung.
+name: Web-Paket (DoeringCraft)
+
+on:
+  push:
+    branches: [doering, doering-0.23]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-doering-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Web (wasm)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: 0
+      RUST_BACKTRACE: 1
+      PDFCRAFT_BUILD_SHA: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: rust
+        uses: storytold/craft-common-actions/actions/rust-channel@main
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ steps.rust.outputs.toolchain }}
+          targets: ${{ steps.rust.outputs.targets }}
+          components: ${{ steps.rust.outputs.components }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: web-doering
+      - uses: storytold/craft-common-actions/actions/install-trunk@main
+      # Deutsch und die anderen Sprachen: Kataloge aus storytold/craft-i18n am Stand in craft-i18n.rev.
+      - name: Sprachkataloge holen
+        uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
+      - name: Bauen und packen
+        run: packaging/web/package.sh
+      - name: Prüfsummen
+        run: cd dist/release && sha256sum *.zip | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pdfcraft-web
+          path: dist/release/*
+          if-no-files-found: error

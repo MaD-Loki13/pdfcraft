@@ -83,6 +83,16 @@ fn main() {
                             app.comment_prefs.author = author.chars().take(200).collect();
                         }
                         bridge.listen(opens.clone());
+                        // DoeringCraft: `?theme=hell|dunkel` (or light|dark) pins the theme to the host page's.
+                        match query_param("theme").as_deref() {
+                            Some("dunkel" | "dark") => app.set_host_theme(true),
+                            Some("hell" | "light") => app.set_host_theme(false),
+                            _ => {}
+                        }
+                        // DoeringCraft: `pdfcraft:save-request` lets the host page's own Save button save.
+                        let save_request = Arc::new(std::sync::atomic::AtomicBool::new(false));
+                        app.host_save_request = Some(save_request.clone());
+                        host::listen_save_request(save_request, cc.egui_ctx.clone());
                         app.host_save = Some(bridge.save_fn());
                         app.host_dirty = Some(bridge.dirty_fn());
                         bridge.post_ready();
@@ -242,6 +252,30 @@ mod host {
                 }
             })
         }
+    }
+
+    /// DoeringCraft: `{ type: "pdfcraft:save-request" }` from the same-origin parent asks the app to
+    /// save the active document, as its own Save command would. Only the framing page on this
+    /// origin is heard, the same rule as the bridge's.
+    pub fn listen_save_request(flag: Arc<std::sync::atomic::AtomicBool>, ctx: egui::Context) {
+        use eframe::wasm_bindgen::JsCast;
+        use eframe::wasm_bindgen::JsValue;
+        use eframe::wasm_bindgen::closure::Closure;
+        let Some(window) = web_sys::window() else { return };
+        let Ok(origin) = window.location().origin() else { return };
+        let Some(parent) = window.parent().ok().flatten() else { return };
+        let on_message = Closure::<dyn FnMut(web_sys::MessageEvent)>::new(move |event: web_sys::MessageEvent| {
+            if event.origin() != origin || !event.source().is_some_and(|source| js_sys::Object::is(&source, &parent)) {
+                return;
+            }
+            let kind = js_sys::Reflect::get(&event.data(), &JsValue::from_str("type")).ok().and_then(|value| value.as_string());
+            if kind.as_deref() == Some("pdfcraft:save-request") {
+                flag.store(true, std::sync::atomic::Ordering::Relaxed);
+                ctx.request_repaint();
+            }
+        });
+        let _ = window.add_event_listener_with_callback("message", on_message.as_ref().unchecked_ref());
+        on_message.forget();
     }
 
     /// The `pdfcraft:open` payload, `{ name, bytes }` where `bytes` holds a PDF: hand it to the
