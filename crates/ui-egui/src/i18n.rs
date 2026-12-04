@@ -260,6 +260,12 @@ impl Lang {
     /// Resolve the `language` preference: a language code, or [`AUTO`] (and anything unknown,
     /// e.g. a code from a newer version) to follow the system locale.
     pub fn from_pref(pref: &str) -> Lang {
+        // DoeringCraft: the web build runs inside the Doering Dashboard, which is German only.
+        if cfg!(target_arch = "wasm32") {
+            if let Some(german) = Lang::from_code("de") {
+                return german;
+            }
+        }
         Lang::from_code(pref).unwrap_or_else(system_lang)
     }
 

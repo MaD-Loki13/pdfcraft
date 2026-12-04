@@ -713,6 +713,10 @@ impl Prefs<'_> {
             choice_row("general.rail_side", tl!("Navigation rail side"), d.rail_right, &side_table()),
             choice_row("general.animation", tl!("Animation effects"), d.animation, &animation_table()),
         ];
+        // DoeringCraft: the web build is German only, so the language row (the first one) is hidden.
+        if cfg!(target_arch = "wasm32") {
+            rows.remove(0);
+        }
         #[cfg(not(target_arch = "wasm32"))]
         {
             rows.push(RowSpec::new(
