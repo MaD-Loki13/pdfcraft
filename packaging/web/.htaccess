@@ -8,7 +8,7 @@ AddType text/javascript .js
 
 <IfModule mod_headers.c>
   Header set Cross-Origin-Opener-Policy "same-origin"
-  <FilesMatch "\.(wasm|js)$">
+  <FilesMatch "\.(wasm|wgz|js)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "^index\.html$">

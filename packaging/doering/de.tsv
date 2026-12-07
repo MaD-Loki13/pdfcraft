@@ -1,0 +1,229 @@
+# DoeringCraft: deutsche Texte, die dem Katalog des Originals (storytold/craft-i18n, Stand in craft-i18n.rev) fehlen
+# oder die für DoeringCraft anders lauten. Spalten wie dort: Kontext <TAB> englischer Text <TAB> Übersetzung.
+# packaging/doering/katalog.py setzt diese Zeilen beim Bau in locales/de/pdfcraft.tsv ein; eine Zeile hier
+# ersetzt die gleichnamige Zeile des Originals. Nach einem Update des Originals: Zeilen streichen, die es
+# inzwischen selbst übersetzt, und neu fehlende ergänzen.
+	About PdfCraft	Über DoeringCraft PDF
+	Reset Section	Abschnitt zurücksetzen
+@id	preferences.resetSection	Abschnitt zurücksetzen
+	Appearance Mode	Erscheinungsmodus
+@id	appearancePage.mode	Erscheinungsmodus
+@id	startScreen.open	Öffnen…
+	1 line	1 Zeile
+	A form field has text that can't be kept yet.	Ein Formularfeld enthält Text, der noch nicht erhalten werden kann.
+	A script edited here can be at most 256 KiB long; that change wasn't made.	Ein hier bearbeitetes Skript darf höchstens 256 KiB lang sein; die Änderung wurde nicht übernommen.
+	Accept or reject the OCR review of the other document before running OCR here	Erst die OCR-Prüfung des anderen Dokuments annehmen oder verwerfen, dann hier OCR ausführen
+	Accessibility results	Ergebnisse der Barrierefreiheitsprüfung
+	Action	Aktion
+	Action name	Name der Aktion
+	Add tab to group	Tab zur Gruppe hinzufügen
+	Add tab to new group	Tab zu neuer Gruppe hinzufügen
+	Added text frame	Hinzugefügter Textrahmen
+	Answer	Antwort
+	Are you Sure you want to delete these {n} pages?	Sollen diese {n} Seiten wirklich gelöscht werden?
+	Are you Sure you want to delete this page?	Soll diese Seite wirklich gelöscht werden?
+	At most (MB)	Höchstens (MB)
+	Black and white (binarize)	Schwarzweiß (binarisieren)
+	Bold is determined by the selected document font	Fett wird von der gewählten Dokumentschrift bestimmt
+	Bookmark	Lesezeichen
+	Border	Rahmen
+	Bottom margin	Unterer Rand
+	Built-in	Eingebaut
+	By name at time, date	Von Name um Uhrzeit, Datum
+	Calculating…	Wird berechnet…
+	Calculation	Berechnung
+	Calculation order links	Verknüpfungen der Berechnungsreihenfolge
+	Camera image	Kamerabild
+	Cancel re-read	Erneutes Lesen abbrechen
+	Card size	Kartengröße
+	Category	Kategorie
+	Certificate chain	Zertifikatskette
+	Certificate details	Zertifikatsdetails
+	Check for updates when PdfCraft starts	Beim Start von PdfCraft nach Updates suchen
+	Checking Options ({on} of {all} in all categories)	Prüfoptionen ({on} von {all} in allen Kategorien)
+	Choices	Auswahlmöglichkeiten
+	Choose a photo	Foto auswählen
+	Cleaning up scans	Scans werden bereinigt
+	Close group	Gruppe schließen
+	Code set	Codesatz
+	Columns and rows must each be 1 to 99.	Spalten und Zeilen müssen jeweils zwischen 1 und 99 liegen.
+	Comb characters:	Zeichen im Kamm:
+	Combine engines	Erkennungsprogramme kombinieren
+	Comment under the pointer	Kommentar unter dem Zeiger
+	Comments of this kind have no tool to set defaults for	Für Kommentare dieser Art gibt es kein Werkzeug mit Standardwerten
+	Corrected text	Korrigierter Text
+	Create PDF from Images	PDF aus Bildern erstellen
+	Creep:	Bundzuwachs:
+	Custom calculation script:	Eigenes Berechnungsskript:
+	Custom properties	Eigene Eigenschaften
+	Custom stamp	Eigener Stempel
+	Custom stamps	Eigene Stempel
+	Custom text	Eigener Text
+	Custom zoom (%)	Eigener Zoom (%)
+	DPI	DPI
+	Delete page?	Seite löschen?
+	Detecting paper…	Papier wird erkannt…
+	Differences	Unterschiede
+	Digital IDs	Digitale IDs
+	Document view	Dokumentansicht
+	Downloaded measurements.	Messungen heruntergeladen.
+	Drop to add the files	Loslassen, um die Dateien hinzuzufügen
+	Drop to open the files	Loslassen, um die Dateien zu öffnen
+	Duplicate tab	Tab duplizieren
+	Edit attachment description	Beschreibung des Anhangs bearbeiten
+	Edit description	Beschreibung bearbeiten
+	Edit toolbar	Werkzeugleiste bearbeiten
+	Engine	Erkennungsprogramm
+	Enter valid page numbers	Gültige Seitenzahlen eingeben
+	Esc leaves full screen	Esc beendet den Vollbildmodus
+	Exporting	Wird exportiert
+	Figure	Abbildung
+	Files you open in PdfCraft appear here	Hier erscheinen die Dateien, die in PdfCraft geöffnet wurden
+	Form mode	Formularmodus
+	Freehand-Highlight	Freihand-Hervorhebung
+	From page	Von Seite
+	Full screen fills the screen with one page at a time	Der Vollbildmodus zeigt jeweils eine Seite bildschirmfüllend
+	General & Interface	Allgemein und Oberfläche
+	Group name	Gruppenname
+	Header and footer text	Text für Kopf- und Fußzeile
+	Held for a capture	Für eine Aufnahme gehalten
+	Highlight Style	Hervorhebungsstil
+	Horizontal offset from centre	Waagerechter Versatz von der Mitte
+	Image resolution	Bildauflösung
+	Inherit Zoom	Zoom übernehmen
+	Invert middle-button drag	Ziehen mit der mittleren Taste umkehren
+	Italic is determined by the selected document font	Kursiv wird von der gewählten Dokumentschrift bestimmt
+	Its {standard} identification couldn't be kept, so the file no longer says it conforms to {standard}.	Die {standard}-Kennzeichnung konnte nicht erhalten werden; die Datei gibt nicht mehr an, {standard} zu entsprechen.
+	Its {standard} identification was written back on its own.	Die {standard}-Kennzeichnung wurde gesondert zurückgeschrieben.
+	Left margin	Linker Rand
+	Level {n}	Ebene {n}
+	Limit characters:	Zeichen begrenzen:
+	Line Style	Linienstil
+	Line Thickness	Linienstärke
+	Line ending {n}	Linienende {n}
+	Link Type	Verknüpfungsart
+	Marked content	Markierter Inhalt
+	Modes	Modi
+	Move to another group	In andere Gruppe verschieben
+	Moves each sheet's pages toward the fold by this much more than the sheet outside it, so the margins match once the booklet is folded and trimmed.	Verschiebt die Seiten jedes Bogens um diesen Betrag weiter zum Falz als beim Bogen darüber, damit die Ränder nach dem Falzen und Beschneiden der Broschüre übereinstimmen.
+	My stamps	Meine Stempel
+	Navigation rail side	Seite der Navigationsleiste
+	New bookmarks from text styles	Neue Lesezeichen aus Textstilen
+	New bookmarks from text styles…	Neue Lesezeichen aus Textstilen…
+	New group	Neue Gruppe
+	New tab in group	Neuer Tab in der Gruppe
+	No free file name for {name}	Kein freier Dateiname für {name}
+	OCR options	OCR-Optionen
+	Only web (http, https) and email addresses open, and PdfCraft asks first, as for other links.	Es öffnen sich nur Web- (http, https) und E-Mail-Adressen, und PdfCraft fragt vorher nach, wie bei anderen Links.
+	Open web and email addresses written in the page text	Web- und E-Mail-Adressen im Seitentext öffnen
+	Operation:	Vorgang:
+	Optimizing	Wird optimiert
+	Optimizing… reading page {d} of {t}	Wird optimiert… Seite {d} von {t} wird gelesen
+	Optimizing… reading the pages	Wird optimiert… Seiten werden gelesen
+	Original: {n} pages. Replacement: pages {a} to {b} of {m}.	Original: {n} Seiten. Ersatz: Seiten {a} bis {b} von {m}.
+	Overlay text source	Quelle des Überlagerungstexts
+	PDF/A and PDF/UA	PDF/A und PDF/UA
+	PDF/A problems	PDF/A-Probleme
+	Page Properties	Seiteneigenschaften
+	Page Setup…	Seite einrichten…
+	Page actions	Seitenaktionen
+	Page content	Seiteninhalt
+	Page length	Seitenlänge
+	Page number format	Format der Seitenzahlen
+	Page properties…	Seiteneigenschaften…
+	Page setup dialog is not available on this system.	Der Dialog „Seite einrichten“ ist auf diesem System nicht verfügbar.
+	Page {page}: {reading} {label}	Seite {page}: {reading} {label}
+	Page {page}: {reason}	Seite {page}: {reason}
+	Pages to read	Zu lesende Seiten
+	Panning or auto-scrolling with the middle (wheel) button moves the page the other way.	Verschieben oder automatisches Blättern mit der mittleren Taste (Mausrad) bewegt die Seite in die andere Richtung.
+	PdfCraft's checks found no problems for {level}. This is not a validator result.	Die Prüfungen von PdfCraft haben für {level} keine Probleme gefunden. Das ist kein Ergebnis eines Validators.
+	PdfCraft's checks now find no problems for {level}. This is not a validator result. Save to keep the changes.	Die Prüfungen von PdfCraft finden für {level} jetzt keine Probleme mehr. Das ist kein Ergebnis eines Validators. Speichern, um die Änderungen zu behalten.
+	Picked picture	Gewähltes Bild
+	Picture	Bild
+	Pictures	Bilder
+	Pin tab	Tab anheften
+	Re-reading the page…	Seite wird erneut gelesen…
+	Re-reading the region…	Bereich wird erneut gelesen…
+	Reading the drawing for snapping…	Zeichnung wird für das Einrasten gelesen…
+	Real distance	Tatsächlicher Abstand
+	Recognizing text	Text wird erkannt
+	Redacted area	Geschwärzter Bereich
+	Remove from group	Aus Gruppe entfernen
+	Remove scan speckle	Scan-Flecken entfernen
+	Replace it	Ersetzen
+	Right margin	Rechter Rand
+	Rules	Regeln
+	Save changes to “{name}” before quitting?	Änderungen an „{name}“ vor dem Beenden speichern?
+	Saved measurements: {n}	Gespeicherte Messungen: {n}
+	Saved signatures	Gespeicherte Unterschriften
+	Search for	Suchen nach
+	Selected link	Ausgewählter Link
+	Selected object	Ausgewähltes Objekt
+	Selected objects	Ausgewählte Objekte
+	Selects paper size and orientation from the printer driver. For paper tray, print quality or other driver defaults, use Properties…	Wählt Papierformat und Ausrichtung aus dem Druckertreiber. Papierfach, Druckqualität und andere Treibervorgaben stehen unter „Eigenschaften…“.
+	Show tab numbers	Tabnummern anzeigen
+	Signature actions	Aktionen für Unterschriften
+	Signature photo	Foto der Unterschrift
+	Signature preview	Vorschau der Unterschrift
+	Skip	Überspringen
+	Snapshot area	Bereich für Schnappschuss
+	Space usage is unavailable for this file.	Die Speicherbelegung ist für diese Datei nicht verfügbar.
+	Special:	Spezial:
+	Split by	Teilen nach
+	Split view documents	Dokumente der geteilten Ansicht
+	Step to add	Hinzuzufügender Schritt
+	Straighten pages scanned sideways or upside down	Seitlich oder kopfüber gescannte Seiten gerade richten
+	Straighten skewed text lines	Schiefe Textzeilen gerade richten
+	Strategy	Strategie
+	Supported files	Unterstützte Dateien
+	Switch to List view to change the pages it takes	Zur Listenansicht wechseln, um die übernommenen Seiten zu ändern
+	Tab Order	Tabulatorreihenfolge
+	Tab group	Tabgruppe
+	Table cells	Tabellenzellen
+	Tag properties	Tag-Eigenschaften
+	Tesseract	Tesseract
+	Text box actions	Aktionen für Textfelder
+	The browser's print dialog decides copies, two-sided printing and colour.	Kopien, beidseitigen Druck und Farbe legt der Druckdialog des Browsers fest.
+	The creep moves the innermost sheet's pages too far for this many pages. Reduce Creep.	Der Bundzuwachs verschiebt die Seiten des innersten Bogens bei so vielen Seiten zu weit. Bundzuwachs verringern.
+	The date language can't be used.	Die Datumssprache kann nicht verwendet werden.
+	The date pattern can't be used.	Das Datumsmuster kann nicht verwendet werden.
+	The document changed. Reopen Document Properties to edit the current version.	Das Dokument hat sich geändert. Dokumenteigenschaften erneut öffnen, um den aktuellen Stand zu bearbeiten.
+	The document refused these properties. Correct them and try again.	Das Dokument hat diese Eigenschaften abgelehnt. Bitte korrigieren und erneut versuchen.
+	The document's XMP metadata held the redacted text and was removed.	Die XMP-Metadaten des Dokuments enthielten den geschwärzten Text und wurden entfernt.
+	The field table could not be added.	Die Feldtabelle konnte nicht hinzugefügt werden.
+	The page can't be previewed	Für die Seite gibt es keine Vorschau
+	The photo could not be read.	Das Foto konnte nicht gelesen werden.
+	The printer's paper sizes are still being read	Die Papierformate des Druckers werden noch gelesen
+	The re-read was cancelled; the words are unchanged	Das erneute Lesen wurde abgebrochen; die Wörter sind unverändert
+	There is no document to print.	Es gibt kein Dokument zum Drucken.
+	This document has no text to make bookmarks from.	Dieses Dokument enthält keinen Text, aus dem Lesezeichen entstehen könnten.
+	This document lists no layers to show.	Dieses Dokument führt keine Ebenen auf.
+	This script is too long to edit here ({kib} KiB); its start is shown. It is kept as it is.	Dieses Skript ist zu lang, um es hier zu bearbeiten ({kib} KiB); angezeigt wird der Anfang. Es bleibt unverändert.
+	To page	Bis Seite
+	Toolbar	Werkzeugleiste
+	Top margin	Oberer Rand
+	Turn off so that only Ctrl+L (⌘L on macOS) leaves full screen, as for a kiosk display.	Ausschalten, damit nur Strg+L (⌘L unter macOS) den Vollbildmodus beendet, etwa für einen Kiosk-Bildschirm.
+	Turn off to keep the page display, such as continuous scrolling, in full screen.	Ausschalten, um die Seitenanzeige, etwa fortlaufendes Blättern, im Vollbildmodus beizubehalten.
+	Unpin tab	Tab lösen
+	Unspecified	Nicht angegeben
+	Unsupported measurements: {n}	Nicht unterstützte Messungen: {n}
+	Use Column Order	Spaltenreihenfolge verwenden
+	Use Document Structure	Dokumentstruktur verwenden
+	Use Row Order	Zeilenreihenfolge verwenden
+	Validation	Validierung
+	Vertical offset from centre	Senkrechter Versatz von der Mitte
+	Working	In Arbeit
+	X	X
+	Y	Y
+	bold	fett
+	italic	kursiv
+	pt	pt
+	the file has no content	die Datei hat keinen Inhalt
+	the new document could not be opened	das neue Dokument konnte nicht geöffnet werden
+	to (of {n})	bis (von {n})
+	{font}, {size} pt	{font}, {size} pt
+	{list} and {last}	{list} und {last}
+	{name} (pinned)	{name} (angeheftet)
+	{name}: Click to collapse, right-click to edit	{name}: Klicken zum Einklappen, Rechtsklick zum Bearbeiten
+	{name}: Click to expand	{name}: Klicken zum Ausklappen
+	{n} lines	{n} Zeilen

@@ -46,8 +46,16 @@ jobs:
       # Deutsch und die anderen Sprachen: Kataloge aus storytold/craft-i18n am Stand in craft-i18n.rev.
       - name: Sprachkataloge holen
         uses: storytold/craft-common-actions/actions/checkout-craft-i18n@main
-      - name: Bauen und packen
-        run: packaging/web/package.sh
+      # Fehlende deutsche Texte und die Benennung für DoeringCraft in den Katalog setzen.
+      - name: Deutsche Ergänzungen einsetzen
+        run: python3 packaging/doering/katalog.py "$CRAFT_I18N_DIR"
+      - name: Bauen
+        run: cd apps/pdfcraft-web && trunk build --release
+      # Die WebAssembly-Datei hat über 100 MB: gzip-packen, die Seite entpackt sie selbst.
+      - name: WebAssembly-Datei packen
+        run: python3 packaging/doering/web-packen.py dist/web
+      - name: Paket schnüren
+        run: packaging/web/package.sh --skip-build
       - name: Prüfsummen
         run: cd dist/release && sha256sum *.zip | tee SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
