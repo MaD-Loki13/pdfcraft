@@ -12,7 +12,7 @@ fn info() -> AboutInfo {
         tl!("A clean-room, open-source PDF application written in Rust. MIT OR Apache-2.0."),
         pdfcraft_engine::build_info::version(),
     )
-    .built_with("Based on PdfCraft by the ArtCraft team · Rendering: hayro (bootstrap) · UI: egui · Icons: Lucide (ISC) · Fonts: Inter, JetBrains Mono, Dancing Script (OFL)")
+    .built_with("Auf Grundlage von PdfCraft vom ArtCraft-Team · Darstellung: hayro (bootstrap) · Oberfläche: egui · Symbole: Lucide (ISC) · Schriften: Inter, JetBrains Mono, Dancing Script (OFL)")
 }
 
 impl PdfCraftApp {
