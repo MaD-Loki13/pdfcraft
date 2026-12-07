@@ -92,7 +92,12 @@ fn main() {
                         // DoeringCraft: `pdfcraft:save-request` lets the host page's own Save button save.
                         let save_request = Arc::new(std::sync::atomic::AtomicBool::new(false));
                         app.host_save_request = Some(save_request.clone());
-                        host::listen_save_request(save_request, cc.egui_ctx.clone());
+                        // DoeringCraft: `pdfcraft:insert-text` and `pdfcraft:fill-fields` bring order data from the host page,
+                        // which hears the page in view (`pdfcraft:page`) and what a fill set (`pdfcraft:filled`).
+                        let requests = pdfcraft_ui_egui::HostRequests::default();
+                        app.host_requests = Some(requests.clone());
+                        app.host_report = Some(host::report_fn());
+                        host::listen_save_request(save_request, requests, cc.egui_ctx.clone());
                         app.host_save = Some(bridge.save_fn());
                         app.host_dirty = Some(bridge.dirty_fn());
                         bridge.post_ready();
@@ -257,7 +262,7 @@ mod host {
     /// DoeringCraft: `{ type: "pdfcraft:save-request" }` from the same-origin parent asks the app to
     /// save the active document, as its own Save command would. Only the framing page on this
     /// origin is heard, the same rule as the bridge's.
-    pub fn listen_save_request(flag: Arc<std::sync::atomic::AtomicBool>, ctx: egui::Context) {
+    pub fn listen_save_request(flag: Arc<std::sync::atomic::AtomicBool>, requests: pdfcraft_ui_egui::HostRequests, ctx: egui::Context) {
         use eframe::wasm_bindgen::JsCast;
         use eframe::wasm_bindgen::JsValue;
         use eframe::wasm_bindgen::closure::Closure;
@@ -269,13 +274,66 @@ mod host {
                 return;
             }
             let kind = js_sys::Reflect::get(&event.data(), &JsValue::from_str("type")).ok().and_then(|value| value.as_string());
-            if kind.as_deref() == Some("pdfcraft:save-request") {
-                flag.store(true, std::sync::atomic::Ordering::Relaxed);
+            let request = match kind.as_deref() {
+                Some("pdfcraft:save-request") => {
+                    flag.store(true, std::sync::atomic::Ordering::Relaxed);
+                    ctx.request_repaint();
+                    return;
+                }
+                // The host's values are untrusted input: a text of at most 2,000 characters.
+                Some("pdfcraft:insert-text") => js_sys::Reflect::get(&event.data(), &JsValue::from_str("text"))
+                    .ok()
+                    .and_then(|value| value.as_string())
+                    .map(|text| pdfcraft_ui_egui::HostRequest::InsertText(text.chars().take(2000).collect())),
+                // `fields` is an object of field name → value: at most 200 of them, 500 characters each.
+                Some("pdfcraft:fill-fields") => js_sys::Reflect::get(&event.data(), &JsValue::from_str("fields")).ok().filter(|fields| fields.is_object()).map(|fields| {
+                    let mut values = Vec::new();
+                    for entry in js_sys::Object::entries(fields.unchecked_ref::<js_sys::Object>()).iter().take(200) {
+                        let pair = js_sys::Array::from(&entry);
+                        if let (Some(name), Some(value)) = (pair.get(0).as_string(), pair.get(1).as_string()) {
+                            values.push((name.chars().take(200).collect(), value.chars().take(500).collect()));
+                        }
+                    }
+                    pdfcraft_ui_egui::HostRequest::FillFields(values)
+                }),
+                _ => None,
+            };
+            if let Some(request) = request
+                && let Ok(mut waiting) = requests.lock()
+            {
+                waiting.push(request);
                 ctx.request_repaint();
             }
         });
         let _ = window.add_event_listener_with_callback("message", on_message.as_ref().unchecked_ref());
         on_message.forget();
+    }
+
+    /// DoeringCraft: `{ type: "pdfcraft:page", page, pages }` (page from 1) and `{ type: "pdfcraft:filled", count }`
+    /// to the framing page on this origin, and to no other.
+    pub fn report_fn() -> pdfcraft_ui_egui::HostReportFn {
+        use eframe::wasm_bindgen::JsValue;
+        Box::new(|report| {
+            let Some(window) = web_sys::window() else { return };
+            let Ok(origin) = window.location().origin() else { return };
+            let Some(parent) = window.parent().ok().flatten() else { return };
+            let message = js_sys::Object::new();
+            let set = |key: &str, value: JsValue| {
+                let _ = js_sys::Reflect::set(&message, &JsValue::from_str(key), &value);
+            };
+            match report {
+                pdfcraft_ui_egui::HostReport::Page { page, pages } => {
+                    set("type", JsValue::from_str("pdfcraft:page"));
+                    set("page", JsValue::from_f64((page + 1) as f64));
+                    set("pages", JsValue::from_f64(pages as f64));
+                }
+                pdfcraft_ui_egui::HostReport::Filled(count) => {
+                    set("type", JsValue::from_str("pdfcraft:filled"));
+                    set("count", JsValue::from_f64(count as f64));
+                }
+            }
+            let _ = parent.post_message(&message, &origin);
+        })
     }
 
     /// The `pdfcraft:open` payload, `{ name, bytes }` where `bytes` holds a PDF: hand it to the

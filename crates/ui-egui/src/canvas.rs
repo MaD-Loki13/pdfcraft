@@ -1766,7 +1766,11 @@ pub fn document_area_at(app: &mut PdfCraftApp, index: usize, rect: Rect, ui: &mu
         view.momentary_options = navigation;
     }
     let mut body_out = BodyOut::default();
-    let date_text = crate::date_text_for_pdf(&app.session);
+    // DoeringCraft: text from the embedding page stands in for the date, for the one click that places it.
+    let date_text = match &app.host_text {
+        Some((text, _, _)) => Ok(text.clone()),
+        None => crate::date_text_for_pdf(&app.session),
+    };
     // The dynamic stamps' lines, filled in for now: the built-in ones write the default line, a custom stamp its own.
     let by_line = app.session.stamp_line(crate::stamps_ui::DEFAULT_LINE, &app.comment_prefs.author);
     let custom_line = match tool {
@@ -2016,6 +2020,14 @@ pub fn document_area_at(app: &mut PdfCraftApp, index: usize, rect: Rect, ui: &mu
     // default without "Keep tools pinned").
     if body_out.back_to_select {
         tool = QuickTool::Select;
+    }
+    // DoeringCraft: the host's text is placed once; then the tools the user had in hand come back.
+    if tool == QuickTool::Fill(crate::fill_sign::FillTool::Date)
+        && view.session.pending_edit.is_some()
+        && let Some((_, back, fill)) = app.host_text.take()
+    {
+        tool = back;
+        app.fill_tool = fill;
     }
     let prepare = body_out.prepare.take().unwrap_or_default();
     let field_props = prepare.properties.then(|| view.session.prepare.selected.clone()).flatten();

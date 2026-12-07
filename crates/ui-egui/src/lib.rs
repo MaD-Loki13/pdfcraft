@@ -122,7 +122,7 @@ use dialogs::rename_ui;
 use dialogs::standards_ui;
 use dialogs::word_count_ui;
 pub use home::folders_ui;
-pub use hooks::{HostDirtyFn, HostSaveFn};
+pub use hooks::{HostDirtyFn, HostReport, HostReportFn, HostRequest, HostRequests, HostSaveFn};
 use menus::tab_context;
 use panels::all_tools_ui;
 use panels::comments_panel;
@@ -546,6 +546,14 @@ pub struct PdfCraftApp {
     pub host_dirty: Option<HostDirtyFn>,
     /// DoeringCraft: the embedding page asked to save (`pdfcraft:save-request`); polled every frame.
     pub host_save_request: Option<std::sync::Arc<std::sync::atomic::AtomicBool>>,
+    /// DoeringCraft: text to place and form values to fill in, as the embedding page asked; emptied every frame.
+    pub host_requests: Option<HostRequests>,
+    /// DoeringCraft: tells the embedding page the page in view, and how many fields a fill set.
+    pub host_report: Option<HostReportFn>,
+    /// DoeringCraft: the host's text the next click on a page places, with the tools to go back to.
+    pub(crate) host_text: Option<(String, QuickTool, fill_sign::FillTool)>,
+    /// DoeringCraft: the page and page count last reported to the embedding page.
+    host_page_sent: Option<(usize, usize)>,
     /// Requests from the operating system, polled at the start of every frame's logic (macOS Apple
     /// events: files opened from the Finder, Open With or the Dock, and quit).
     pub os_events: Option<Box<dyn Fn()>>,

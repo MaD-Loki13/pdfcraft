@@ -422,6 +422,10 @@ impl PdfCraftApp {
             host_save: None,
             host_dirty: None,
             host_save_request: None,
+            host_requests: None,
+            host_report: None,
+            host_text: None,
+            host_page_sent: None,
             os_events: None,
             close_guard: None,
             close_guard_dialog: None,
@@ -839,6 +843,10 @@ impl PdfCraftApp {
         // DoeringCraft: the embedding page's own Save button saves the active document.
         if self.host_save_request.as_ref().is_some_and(|flag| flag.swap(false, std::sync::atomic::Ordering::Relaxed)) {
             self.execute(ctx, "file.save");
+        }
+        // DoeringCraft: text and form values the embedding page handed over, and the page it is told.
+        if self.host_requests.is_some() || self.host_report.is_some() {
+            self.host_tick(ctx);
         }
         // The browser asks before a reload or a tab close loses that work.
         #[cfg(target_arch = "wasm32")]
