@@ -11,6 +11,8 @@ pub enum HostRequest {
     InsertText(String),
     /// Values for the form's empty text fields, by field name.
     FillFields(Vec<(String, String)>),
+    /// What the active document says, page by page (`pdfcraft:text-request`), for the host's spelling check.
+    Text,
 }
 
 /// DoeringCraft: what the app tells the embedding page.
@@ -19,6 +21,9 @@ pub enum HostReport {
     Page { page: usize, pages: usize },
     /// How many fields a [`HostRequest::FillFields`] filled in.
     Filled(usize),
+    /// Each page's text: its own lines, then what was typed onto it (comments, filled-in text
+    /// fields). `more` when the document has pages past the last one given.
+    Text { pages: Vec<String>, more: bool },
 }
 
 /// DoeringCraft: delivers a [`HostReport`] to the embedding web page.
@@ -55,6 +60,7 @@ impl crate::PdfCraftApp {
             match request {
                 HostRequest::InsertText(text) => self.host_insert_text(ctx, &text),
                 HostRequest::FillFields(values) => self.host_fill_fields(ctx, &values),
+                HostRequest::Text => self.host_send_text(),
             }
         }
         // The text waits only while the tool that places it is the one in hand.
@@ -83,6 +89,51 @@ impl crate::PdfCraftApp {
         self.execute(ctx, "sign.fill.date");
         if self.quick_tool == crate::QuickTool::Fill(crate::fill_sign::FillTool::Date) {
             self.host_text = Some((text.to_string(), back.0, back.1));
+        }
+    }
+
+    /// Tell the host what the active document says: at most 300 pages and two million bytes of text.
+    fn host_send_text(&mut self) {
+        const PAGES: usize = 300;
+        const BYTES: usize = 2_000_000;
+        let mut pages: Vec<String> = Vec::new();
+        let mut more = false;
+        if let Some(doc) = self.active_ids().and_then(|(_, id)| self.session.get(id)) {
+            let count = doc.info.pages.len();
+            let mut left = BYTES;
+            for page in 0..count.min(PAGES) {
+                let mut text = String::new();
+                for line in doc.text_lines(page) {
+                    text.push_str(&line.text);
+                    text.push('\n');
+                }
+                for annotation in doc.info.annotations.iter().filter(|a| a.page == page) {
+                    if let Some(contents) = annotation.contents.as_deref() {
+                        text.push_str(contents);
+                        text.push('\n');
+                    }
+                }
+                for field in doc.form.iter() {
+                    if matches!(field.kind, pdfcraft_engine::FormFieldKind::Text) && field.widgets.first().and_then(|w| w.page) == Some(page) {
+                        for value in field.value.iter() {
+                            text.push_str(value);
+                            text.push('\n');
+                        }
+                    }
+                }
+                if text.len() > left {
+                    more = true;
+                    break;
+                }
+                left -= text.len();
+                pages.push(text);
+            }
+            if count > PAGES {
+                more = true;
+            }
+        }
+        if let Some(report) = self.host_report.as_ref() {
+            report(HostReport::Text { pages, more });
         }
     }
 

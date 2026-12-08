@@ -296,6 +296,7 @@ mod host {
                     }
                     pdfcraft_ui_egui::HostRequest::FillFields(values)
                 }),
+                Some("pdfcraft:text-request") => Some(pdfcraft_ui_egui::HostRequest::Text),
                 _ => None,
             };
             if let Some(request) = request
@@ -330,6 +331,15 @@ mod host {
                 pdfcraft_ui_egui::HostReport::Filled(count) => {
                     set("type", JsValue::from_str("pdfcraft:filled"));
                     set("count", JsValue::from_f64(count as f64));
+                }
+                pdfcraft_ui_egui::HostReport::Text { pages, more } => {
+                    let list = js_sys::Array::new();
+                    for page in pages.iter() {
+                        list.push(&JsValue::from_str(page));
+                    }
+                    set("type", JsValue::from_str("pdfcraft:text"));
+                    set("pages", JsValue::from(list));
+                    set("more", JsValue::from_bool(more));
                 }
             }
             let _ = parent.post_message(&message, &origin);
